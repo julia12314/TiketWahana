@@ -1,0 +1,5 @@
+Pembeli: Budi Santoso (CUST-001) | Tiket: Rumah Hantu | Total: Rp38000
+Pembeli: Budi Santoso (CUST-001) | Tiket: Bianglala | Total: Rp45000
+Pembeli: Budi Santoso (CUST-001) | Tiket: Bianglala | Total: Rp45000
+Pembeli: Budi Santoso (CUST-001) | Tiket: Bianglala | Total: Rp45000
+Pembeli: Budi Santoso (CUST-001) | Tiket: Bianglala | Total: Rp45000
