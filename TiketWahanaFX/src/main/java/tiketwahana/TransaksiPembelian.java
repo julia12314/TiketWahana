@@ -37,5 +37,30 @@ public class TransaksiPembelian {
         } catch (IOException e) {
             System.out.println("[Peringatan] Gagal menulis log transaksi ke file: " + e.getMessage());
         }
+        
     }
+    public static String prosesTransaksiGUI(Pengunjung pengunjung, Tiket tiket, int jumlah, java.time.LocalDate tanggal) {
+    double totalBayar = tiket.hitungHargaTiket() * jumlah;
+    StringBuilder struk = new StringBuilder();
+    struk.append("Pengunjung : ").append(pengunjung.getNama())
+         .append(" (").append(pengunjung.getIdPengunjung()).append(")\n");
+    struk.append("Wahana     : ").append(tiket.getNamaWahana())
+         .append(" [").append(tiket.getKodeTiket()).append("]\n");
+    struk.append("Jumlah     : ").append(jumlah).append(" tiket\n");
+    struk.append("Total Bayar: Rp").append(String.format("%.0f", totalBayar)).append("\n");
+    struk.append("Tanggal    : ").append(tanggal).append("\n");
+
+    try (java.io.FileWriter fw = new java.io.FileWriter("log_transaksi.txt", true)) {
+        String barisLog = "[" + tanggal + "] Pengunjung: " + pengunjung.getNama()
+                + " (" + pengunjung.getIdPengunjung() + ") | Tiket: " + tiket.getKodeTiket()
+                + " (" + tiket.getNamaWahana() + ") | Qty: " + jumlah
+                + " | Total: Rp" + String.format("%.0f", totalBayar) + "\n";
+        fw.write(barisLog);
+    } catch (java.io.IOException e) {
+        struk.append("[Peringatan Log] Gagal menulis log_transaksi.txt: ").append(e.getMessage());
+    }
+
+    return struk.toString();
+}
+    
 }

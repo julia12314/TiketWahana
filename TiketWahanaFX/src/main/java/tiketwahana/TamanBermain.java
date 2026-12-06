@@ -169,6 +169,14 @@ public int getJumlahPengunjung() {
     return this.dataPengunjung.size();
 }
 
+public void setNamaTaman(String namaTaman) {
+    this.namaTaman = namaTaman;
+}
+
+public ArrayList<Tiket> getDaftarTiket() {
+    return this.daftarTiket;
+}
+
 public String getSemuaTiketTeks() {
     if (daftarTiket.isEmpty()) {
         return "Belum ada tiket wahana yang tersimpan.";
@@ -197,5 +205,53 @@ public String cariTiketLiveTeks(String kataKunci) {
     }
     return sb.toString();
 }
+
+
+public boolean isKodeTiketTerdaftar(String kode) {
+    if (kode == null) return false;
+    String target = kode.trim();
+    for (Tiket t : daftarTiket) {
+        if (t.getKodeTiket().equalsIgnoreCase(target)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+public void hapusTiket(int index) {
+    if (index < 0 || index >= daftarTiket.size()) {
+        throw new IndexOutOfBoundsException("Indeks tiket tidak valid.");
+    }
+    daftarTiket.remove(index);
+}
+
+public Tiket cariTiketObjek(String kataKunci) throws TiketTidakDitemukanException {
+    String kunci = (kataKunci == null) ? "" : kataKunci.trim().toLowerCase();
+    for (Tiket t : daftarTiket) {
+        if (t.getKodeTiket().equalsIgnoreCase(kunci)
+                || t.getNamaWahana().toLowerCase().contains(kunci)) {
+            return t;
+        }
+    }
+    throw new TiketTidakDitemukanException(
+            "Tiket \"" + kataKunci + "\" tidak terdaftar di sistem.");
+}
+
+public String bacaLogTransaksiTeks() {
+    java.io.File fileLog = new java.io.File("log_transaksi.txt");
+    if (!fileLog.exists()) {
+        return "Belum ada catatan transaksi pada log_transaksi.txt.";
+    }
+    StringBuilder sb = new StringBuilder();
+    try (java.util.Scanner baca = new java.util.Scanner(fileLog)) {
+        while (baca.hasNextLine()) {
+            sb.append(baca.nextLine()).append("\n");
+        }
+    } catch (java.io.FileNotFoundException e) {
+        return "Gagal membaca file log: " + e.getMessage();
+    }
+    return sb.toString();
+}
+
 }  
 
