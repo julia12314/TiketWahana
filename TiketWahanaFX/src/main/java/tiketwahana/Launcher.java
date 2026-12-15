@@ -8,8 +8,8 @@ package tiketwahana;
  *
  * @author USER
  */
-public class Launcher {
 
+public class Launcher {
     public static void main(String[] args) {
         TiketWahana.main(args);
     }
